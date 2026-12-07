@@ -2,45 +2,483 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Layer</title>
-  <meta name="description" content="Layer turns the skincare you already own into a routine that makes sense.">
-  <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Layer – Skin Cycle Planner for iPhone</title>
+  <meta name="description" content="Scan the skincare you already own. Layer reads the ingredients, puts every product in the right order and plans your skin cycle. Free for iPhone.">
+  <link rel="canonical" href="https://mark22d-kaijunumber8.github.io/layer/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <!-- Safari on iPhone shows its own Layer banner with an Open / Get button -->
+  <meta name="apple-itunes-app" content="app-id=6836648534">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Layer">
+  <meta property="og:title" content="Layer – the skincare you own, in the right order">
+  <meta property="og:description" content="Scan your products. Layer reads the ingredients, puts them in order and plans your skin cycle. Free for iPhone.">
+  <meta property="og:url" content="https://mark22d-kaijunumber8.github.io/layer/">
+  <meta property="og:image" content="https://mark22d-kaijunumber8.github.io/layer/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/screen-morning-480.avif 480w, assets/img/screen-morning-960.avif 960w" imagesizes="(max-width: 734px) 164px, (max-width: 1068px) 242px, 280px" fetchpriority="high">
+  <link rel="stylesheet" href="assets/layer.css">
+  <script defer src="assets/layer.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Layer – Skin Cycle Planner",
+    "description": "Builds a morning and evening skincare routine from the products you already own, in the right order, and plans exfoliation, retinoid and recovery nights.",
+    "operatingSystem": "iOS 26.0 or later",
+    "applicationCategory": "HealthApplication",
+    "url": "https://mark22d-kaijunumber8.github.io/layer/",
+    "downloadUrl": "https://apps.apple.com/app/layer-skin-cycle-planner/id6836648534",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <nav>
-      <a href="./" aria-current="page">Layer</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <img class="icon" src="icon.png" alt="The Layer app icon">
-    <h1>Layer</h1>
-    <p class="lede">The skincare you already own, in the right order.</p>
+  <!-- Icons, drawn once and used by reference -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-label" viewBox="0 0 24 24"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16M8.5 9h7M8.5 12h7M8.5 15h4.5"/></symbol>
+    <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16M8.5 8.5v7M11 8.5v7M13.5 8.5v7M15.5 8.5v7"/></symbol>
+    <symbol id="i-shelfie" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M8.5 15.5v-4M12 15.5v-6M15.5 15.5v-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.8s5.8 6.2 5.8 10.2a5.8 5.8 0 0 1-11.6 0c0-4 5.8-10.2 5.8-10.2Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 16.2V11a5.8 5.8 0 0 1 11.6 0v5.2l1.6 1.6H4.6Z"/><path d="M10 20.3a2.1 2.1 0 0 0 4 0"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.6"/><path d="M5 20c1.3-3.5 3.9-5.3 7-5.3s5.7 1.8 7 5.3"/></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m7.6 15.2 1.9-6.4 1.9 6.4M8.2 13.2h2.6M13.6 8.8v6.4h1.2a3.2 3.2 0 0 0 0-6.4Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.9"/></symbol>
+    <symbol id="i-slash" viewBox="0 0 24 24"><path d="M4.5 4.5l15 15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.2 12.6 9.6 17 18.8 7.6"/></symbol>
+  </svg>
 
-    <p>Add your products and Layer reads their ingredients, works out which ones pair well and which shouldn't share a night, and builds your morning and evening routine step by step. Exfoliation, retinoid and recovery nights take turns on their own, so strong actives never pile up.</p>
-
-    <div class="card">
-      <h2>What's inside</h2>
-      <ul>
-        <li>Scan an ingredient label, a barcode or your whole shelf, or import a screenshot of a product page.</li>
-        <li>Skin cycling planned for you, with a calendar of the nights ahead.</li>
-        <li>Routines that change with your skin type and up to four goals.</li>
-        <li>The research behind every rule, with a link to each study.</li>
-        <li>The day's UV and humidity, factored into your routine.</li>
-        <li>What your shelf covers, and what's worth adding next.</li>
-        <li>Share your routine with a friend: a picture with your photos, and a link that opens in Layer.</li>
-        <li>A weekly progress journal with side-by-side photos.</li>
-      </ul>
+  <!-- Navigation: one glass bar, as on Apple's own product pages -->
+  <nav class="nav" aria-label="Layer">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Layer, back to top">
+        <svg class="nav-icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" class="icon-tile"/><rect x="276" y="319" width="472" height="108" rx="54" fill="#0040DD"/><rect x="340" y="458" width="408" height="108" rx="54" fill="#007AFF"/><rect x="276" y="597" width="322" height="108" rx="54" fill="#64D2FF"/></svg>
+        <span>Layer</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link nav-link--wide" href="#scan">Scan</a>
+        <a class="nav-link nav-link--wide" href="#cycle">Skin cycling</a>
+        <a class="nav-link nav-link--wide" href="#duo">iPhone Duo</a>
+        <a class="nav-link nav-link--wide" href="#privacy">Privacy</a>
+        <a class="nav-link" href="support.html">Support</a>
+        <a class="btn btn-sm" href="https://apps.apple.com/app/layer-skin-cycle-planner/id6836648534">Get</a>
+      </div>
     </div>
+  </nav>
 
-    <p>Layer is free for iPhone. There's no account, no ads and no tracking, and your shelf, routine and photos stay on your phone.</p>
+  <main id="main">
 
-    <p class="meta">Layer gives general skincare information based on published research. It isn't medical advice.</p>
+    <!-- ============ Hero ============ -->
+    <header class="hero" id="top" data-scene="exit">
+      <div class="hero-copy wrap">
+        <div class="hero-app">
+          <svg class="app-icon" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" class="icon-tile"/><rect class="bar bar-1" x="276" y="319" width="472" height="108" rx="54" fill="#0040DD"/><rect class="bar bar-2" x="340" y="458" width="408" height="108" rx="54" fill="#007AFF"/><rect class="bar bar-3" x="276" y="597" width="322" height="108" rx="54" fill="#64D2FF"/></svg>
+          <p class="hero-name">Layer</p>
+        </div>
+        <h1 class="hero-title"><span class="line">The skincare you own,</span> <span class="line">in the right order.</span></h1>
+        <p class="hero-sub">Scan what’s on your shelf. Layer reads the ingredients and builds your morning and night, step by step.</p>
+        <div class="hero-cta">
+          <a class="btn btn-lg" href="https://apps.apple.com/app/layer-skin-cycle-planner/id6836648534">Get Layer</a>
+          <p class="hero-meta">Free on the App Store<br>For iPhone and iPhone Duo with iOS 26 or later</p>
+        </div>
+      </div>
 
-    <footer>&copy; 2026 Lun Do</footer>
+      <div class="hero-stage" aria-label="Layer on two iPhones, morning and evening" role="img">
+        <div class="phone hero-phone hero-phone--am">
+          <div class="phone-screen">
+            <picture>
+              <source type="image/avif" srcset="assets/img/screen-morning-480.avif 480w, assets/img/screen-morning-960.avif 960w" sizes="(max-width: 734px) 164px, (max-width: 1068px) 242px, 280px">
+              <img src="assets/img/screen-morning-960.webp" srcset="assets/img/screen-morning-480.webp 480w, assets/img/screen-morning-960.webp 960w" sizes="(max-width: 734px) 164px, (max-width: 1068px) 242px, 280px" width="1206" height="2622" alt="" fetchpriority="high">
+            </picture>
+          </div>
+          <i class="island"></i>
+        </div>
+        <div class="phone hero-phone hero-phone--pm">
+          <div class="phone-screen">
+            <picture>
+              <source type="image/avif" srcset="assets/img/screen-tonight-480.avif 480w, assets/img/screen-tonight-960.avif 960w" sizes="(max-width: 734px) 164px, (max-width: 1068px) 242px, 280px">
+              <img src="assets/img/screen-tonight-960.webp" srcset="assets/img/screen-tonight-480.webp 480w, assets/img/screen-tonight-960.webp 960w" sizes="(max-width: 734px) 164px, (max-width: 1068px) 242px, 280px" width="1206" height="2622" alt="">
+            </picture>
+          </div>
+          <i class="island"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ Highlights: four more screens, one at a time ============ -->
+    <section class="highlights" id="highlights" aria-labelledby="hl-title">
+      <div class="wrap look" data-look>
+        <div class="look-copy">
+          <h2 class="h-section" id="hl-title" data-reveal>Get the highlights.</h2>
+          <div class="look-tabs" role="tablist" aria-label="Highlights" data-reveal>
+            <button class="look-tab" type="button" role="tab" id="look-tab-discover" aria-controls="look-discover" aria-selected="true">Discover</button>
+            <button class="look-tab" type="button" role="tab" id="look-tab-research" aria-controls="look-research" aria-selected="false" tabindex="-1">Research</button>
+            <button class="look-tab" type="button" role="tab" id="look-tab-skin" aria-controls="look-skin" aria-selected="false" tabindex="-1">Your skin</button>
+            <button class="look-tab" type="button" role="tab" id="look-tab-sharing" aria-controls="look-sharing" aria-selected="false" tabindex="-1">Sharing</button>
+          </div>
+          <div class="look-caps" data-reveal>
+            <p class="look-cap is-on" id="look-discover" role="tabpanel" aria-labelledby="look-tab-discover"><strong>Know what to add next.</strong> Ideas ranked by the evidence and by how well they fit the shelf you have. <span class="sr-only">Pictured on iPhone Duo: a sunscreen for midday top-ups, what to look for and how it fits the routine.</span></p>
+            <p class="look-cap" id="look-research" role="tabpanel" aria-labelledby="look-tab-research"><strong>The research behind every rule.</strong> Each one shows its source and how strong the evidence is. <span class="sr-only">Pictured: Why it works, with the evidence levels and the rules for dry skin.</span></p>
+            <p class="look-cap" id="look-skin" role="tabpanel" aria-labelledby="look-tab-skin"><strong>Built around your skin.</strong> Your skin type and up to four goals decide what Layer picks and suggests. <span class="sr-only">Pictured: the profile, with dry skin chosen from five skin types, and three goals.</span></p>
+            <p class="look-cap" id="look-sharing" role="tabpanel" aria-labelledby="look-tab-sharing"><strong>Share your routine.</strong> A friend gets a link and a picture of every step, with your own product photos. <span class="sr-only">Pictured: sharing as Alex, with each morning step and its product.</span></p>
+          </div>
+        </div>
+
+        <div class="look-stage" aria-hidden="true" data-reveal>
+          <div class="look-shot is-on" data-shot="look-discover">
+            <div class="phone duo look-duo">
+              <div class="phone-screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-duo-discover-480.avif 480w, assets/img/screen-duo-discover-960.avif 960w" sizes="(max-width: 734px) 290px, (max-width: 1068px) 346px, 374px">
+                  <img src="assets/img/screen-duo-discover-960.webp" srcset="assets/img/screen-duo-discover-480.webp 480w, assets/img/screen-duo-discover-960.webp 960w" sizes="(max-width: 734px) 290px, (max-width: 1068px) 346px, 374px" width="1398" height="2034" loading="lazy" decoding="async" alt="">
+                </picture>
+              </div>
+              <i class="punch"></i>
+            </div>
+          </div>
+          <div class="look-shot" data-shot="look-research">
+            <div class="phone look-phone">
+              <div class="phone-screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-why-480.avif 480w, assets/img/screen-why-960.avif 960w" sizes="(max-width: 734px) 205px, (max-width: 1068px) 261px, 280px">
+                  <img src="assets/img/screen-why-960.webp" srcset="assets/img/screen-why-480.webp 480w, assets/img/screen-why-960.webp 960w" sizes="(max-width: 734px) 205px, (max-width: 1068px) 261px, 280px" width="1206" height="2622" loading="lazy" decoding="async" alt="">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+          </div>
+          <div class="look-shot" data-shot="look-skin">
+            <div class="phone look-phone">
+              <div class="phone-screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-profile-480.avif 480w, assets/img/screen-profile-960.avif 960w" sizes="(max-width: 734px) 205px, (max-width: 1068px) 261px, 280px">
+                  <img src="assets/img/screen-profile-960.webp" srcset="assets/img/screen-profile-480.webp 480w, assets/img/screen-profile-960.webp 960w" sizes="(max-width: 734px) 205px, (max-width: 1068px) 261px, 280px" width="1206" height="2622" loading="lazy" decoding="async" alt="">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+          </div>
+          <div class="look-shot" data-shot="look-sharing">
+            <div class="phone look-phone">
+              <div class="phone-screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-share-480.avif 480w, assets/img/screen-share-960.avif 960w" sizes="(max-width: 734px) 205px, (max-width: 1068px) 261px, 280px">
+                  <img src="assets/img/screen-share-960.webp" srcset="assets/img/screen-share-480.webp 480w, assets/img/screen-share-960.webp 960w" sizes="(max-width: 734px) 205px, (max-width: 1068px) 261px, 280px" width="1206" height="2622" loading="lazy" decoding="async" alt="">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Scan ============ -->
+    <section class="scan sec" id="scan" aria-labelledby="scan-title">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="eyebrow" data-reveal>Adding products</p>
+          <h2 class="h-section" id="scan-title" data-reveal>Scan the label.<br>Layer does the rest.</h2>
+          <p class="lede" data-reveal>Photograph the ingredient list, <strong>scan a barcode</strong> or <strong>snap your whole shelf</strong> at once. Layer reads the label right on your iPhone, and shows <strong>where the product goes</strong> before you tap Add.</p>
+          <ul class="modes" data-reveal-group>
+            <li><svg class="icon"><use href="#i-label"/></svg><div><h3>Label</h3><p>Small print, lists that wrap around the bottle, lists in other languages.</p></div></li>
+            <li><svg class="icon"><use href="#i-barcode"/></svg><div><h3>Barcode</h3><p>Looked up in Open Beauty Facts, with the product’s photo.</p></div></li>
+            <li><svg class="icon"><use href="#i-shelfie"/></svg><div><h3>Shelfie</h3><p>One photo of your shelf adds several products at once.</p></div></li>
+            <li><svg class="icon"><use href="#i-search"/></svg><div><h3>Search</h3><p>Or type a name. Layer looks in its own list and online.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="split-media">
+          <div class="phone scan-phone" data-demo aria-hidden="true">
+            <div class="phone-screen scan-screen">
+              <div class="cam">
+                <div class="cam-modes"><span class="is-on">Label</span><span>Barcode</span><span>Shelfie</span></div>
+                <div class="cam-view">
+                  <picture class="cam-product">
+                    <source type="image/avif" srcset="assets/img/product-retinol.avif">
+                    <img src="assets/img/product-retinol.webp" width="157" height="600" loading="lazy" decoding="async" alt="">
+                  </picture>
+                  <i class="cam-corner cam-corner--tl"></i><i class="cam-corner cam-corner--tr"></i><i class="cam-corner cam-corner--bl"></i><i class="cam-corner cam-corner--br"></i>
+                  <i class="cam-line"></i>
+                  <span class="cam-tag cam-tag--1">Retinol</span>
+                  <span class="cam-tag cam-tag--2">Niacinamide</span>
+                  <span class="cam-tag cam-tag--3">Ceramide NP</span>
+                </div>
+                <div class="cam-bar"><i class="cam-shutter"></i></div>
+              </div>
+              <div class="sheet">
+                <i class="sheet-grabber"></i>
+                <p class="sheet-brand">CeraVe</p>
+                <p class="sheet-name">Resurfacing Retinol Serum</p>
+                <p class="sheet-head">How Layer would use it</p>
+                <div class="sheet-card">
+                  <div class="sheet-row"><svg class="icon icon--re"><use href="#i-moon"/></svg><div><b>Retinoid nights</b><span>Step 2 of 4, after Deep Cleansing Cream</span></div></div>
+                  <div class="sheet-row"><svg class="icon"><use href="#i-drop"/></svg><div><b>Pea-sized amount for your whole face, on dry skin</b></div></div>
+                </div>
+                <p class="sheet-why">A retinoid is for evenings only, on its own nights, so it never meets an acid.</p>
+                <span class="sheet-btn">Add</span>
+              </div>
+            </div>
+            <i class="island"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Order: the shelf falls into place ============ -->
+    <section class="order scene" id="order" data-scene="sticky" aria-labelledby="order-title">
+      <div class="sticky order-stage" data-tl="scan-in .22 .27 linear; scan .22 .52 inOut; scan-out .47 .52 linear; tray-in .56 .74 out; c1-out .2 .26 linear; c2-in .26 .32 linear; c2-out .52 .58 linear; c3-in .66 .74 linear">
+        <div class="order-head wrap">
+          <p class="eyebrow">Your routine</p>
+          <h2 class="h-section" id="order-title">Six products.<br>One right order.</h2>
+        </div>
+
+        <div class="order-box" aria-hidden="true">
+          <i class="order-tray"></i>
+          <i class="order-scan"></i>
+          <picture class="op op-cleanser" data-tl="straight .28 .5; move .56 .78"><source type="image/avif" srcset="assets/img/product-cleanser.avif"><img src="assets/img/product-cleanser.webp" width="216" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-vitc" data-tl="straight .3 .52; move .58 .8"><source type="image/avif" srcset="assets/img/product-vitc.avif"><img src="assets/img/product-vitc.webp" width="181" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-toner op--night" data-tl="straight .29 .51; move .56 .7"><source type="image/avif" srcset="assets/img/product-toner.avif"><img src="assets/img/product-toner.webp" width="172" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-hyaluronic" data-tl="straight .32 .54; move .6 .82"><source type="image/avif" srcset="assets/img/product-hyaluronic.avif"><img src="assets/img/product-hyaluronic.webp" width="195" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-retinol op--night" data-tl="straight .31 .53; move .57 .71"><source type="image/avif" srcset="assets/img/product-retinol.avif"><img src="assets/img/product-retinol.webp" width="157" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-eye" data-tl="straight .34 .56; move .62 .84"><source type="image/avif" srcset="assets/img/product-eye.avif"><img src="assets/img/product-eye.webp" width="196" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-hydration op--night" data-tl="straight .33 .55; move .58 .72"><source type="image/avif" srcset="assets/img/product-hydration.avif"><img src="assets/img/product-hydration.webp" width="236" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-calming" data-tl="straight .36 .58; move .64 .86"><source type="image/avif" srcset="assets/img/product-calming.avif"><img src="assets/img/product-calming.webp" width="212" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-mask op--night" data-tl="straight .35 .57; move .59 .73"><source type="image/avif" srcset="assets/img/product-mask.avif"><img src="assets/img/product-mask.webp" width="558" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <picture class="op op-spf" data-tl="straight .38 .6; move .66 .88"><source type="image/avif" srcset="assets/img/product-spf.avif"><img src="assets/img/product-spf.webp" width="260" height="600" loading="lazy" decoding="async" alt=""></picture>
+          <svg class="order-go go-1" viewBox="0 0 7 12" data-tl="go .8 .85 out"><path d="M1.2 1.2 5.8 6 1.2 10.8"/></svg>
+          <svg class="order-go go-2" viewBox="0 0 7 12" data-tl="go .82 .87 out"><path d="M1.2 1.2 5.8 6 1.2 10.8"/></svg>
+          <svg class="order-go go-3" viewBox="0 0 7 12" data-tl="go .84 .89 out"><path d="M1.2 1.2 5.8 6 1.2 10.8"/></svg>
+          <svg class="order-go go-4" viewBox="0 0 7 12" data-tl="go .86 .91 out"><path d="M1.2 1.2 5.8 6 1.2 10.8"/></svg>
+          <svg class="order-go go-5" viewBox="0 0 7 12" data-tl="go .88 .93 out"><path d="M1.2 1.2 5.8 6 1.2 10.8"/></svg>
+        </div>
+
+        <div class="order-captions wrap">
+          <p class="cap cap-1">Ten products. No plan yet.</p>
+          <p class="cap cap-2">Each label, read ingredient by ingredient.</p>
+          <p class="cap cap-3">Six go on this morning, in this order.<br>The rest wait for the right night.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skin cycling ============ -->
+    <section class="cycle sec" id="cycle" data-nav-dark aria-labelledby="cycle-title">
+      <div class="wrap cycle-grid">
+        <div class="cycle-copy">
+          <p class="eyebrow" data-reveal>Night by night</p>
+          <h2 class="h-section" id="cycle-title" data-reveal>Skin cycling,<br>planned for you.</h2>
+          <p class="lede" data-reveal>Exfoliation, retinoid and recovery nights take turns on their own, so <strong>strong actives never share a night</strong>. See tonight at a glance, and any night ahead in the calendar.</p>
+          <p class="cycle-note" data-reveal>Sensitive skin gets an extra recovery night.</p>
+        </div>
+
+        <div class="cycle-visual">
+          <ol class="nights" aria-label="This week’s nights" data-reveal-group>
+            <li class="night night--ex is-done"><span class="night-day">Wed</span><svg class="night-done" aria-label="done"><use href="#i-check"/></svg><i class="night-icon"></i><span class="night-name">Exfoliate</span></li>
+            <li class="night night--re is-tonight"><span class="night-day">Tonight</span><i class="night-icon"></i><span class="night-name">Retinoid</span></li>
+            <li class="night night--rc"><span class="night-day">Fri</span><i class="night-icon"></i><span class="night-name">Recover</span></li>
+            <li class="night night--rc"><span class="night-day">Sat</span><i class="night-icon"></i><span class="night-name">Recover</span></li>
+          </ol>
+
+          <div class="cal" data-reveal role="img" aria-label="December calendar: an exfoliation night, a retinoid night and two recovery nights repeat every four nights.">
+            <div class="cal-head"><b>December 2026</b><span class="cal-arrows" aria-hidden="true"><svg><use href="#i-chev-l"/></svg><svg><use href="#i-chev-r"/></svg></span></div>
+            <div class="cal-grid" aria-hidden="true">
+              <i class="wd">M</i><i class="wd">T</i><i class="wd">W</i><i class="wd">T</i><i class="wd">F</i><i class="wd">S</i><i class="wd">S</i>
+              <i class="day blank"></i>
+              <i class="day rc" style="--i:1">1</i><i class="day ex" style="--i:2">2</i><i class="day re today" style="--i:3">3</i><i class="day rc" style="--i:4">4</i><i class="day rc" style="--i:5">5</i><i class="day ex" style="--i:6">6</i>
+              <i class="day re" style="--i:7">7</i><i class="day rc" style="--i:8">8</i><i class="day rc" style="--i:9">9</i><i class="day ex" style="--i:10">10</i><i class="day re" style="--i:11">11</i><i class="day rc" style="--i:12">12</i><i class="day rc" style="--i:13">13</i>
+              <i class="day ex" style="--i:14">14</i><i class="day re" style="--i:15">15</i><i class="day rc" style="--i:16">16</i><i class="day rc" style="--i:17">17</i><i class="day ex" style="--i:18">18</i><i class="day re" style="--i:19">19</i><i class="day rc" style="--i:20">20</i>
+              <i class="day rc" style="--i:21">21</i><i class="day ex" style="--i:22">22</i><i class="day re" style="--i:23">23</i><i class="day rc" style="--i:24">24</i><i class="day rc" style="--i:25">25</i><i class="day ex" style="--i:26">26</i><i class="day re" style="--i:27">27</i>
+              <i class="day rc" style="--i:28">28</i><i class="day rc" style="--i:29">29</i><i class="day ex" style="--i:30">30</i><i class="day re" style="--i:31">31</i>
+            </div>
+            <div class="cal-legend" aria-hidden="true"><span class="ex">Exfoliate</span><span class="re">Retinoid</span><span class="rc">Recover</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How to use every product (1.2) ============ -->
+    <section class="advice sec" id="advice" aria-labelledby="advice-title">
+      <div class="wrap center">
+        <p class="eyebrow" data-reveal>New in 1.2</p>
+        <h2 class="h-section" id="advice-title" data-reveal>How to use<br>every product.</h2>
+        <p class="lede lede--center" data-reveal>Each product says <strong>when you’ll use it, where it goes and why</strong>. One that sits out tells you what Layer uses instead. Own a few serums? <strong>They take turns</strong>, so every bottle gets used.</p>
+      </div>
+
+      <div class="wrap advice-stage" data-reveal-group>
+        <div class="callout callout--when"><span class="callout-k">When</span><p><b>Morning</b></p></div>
+        <div class="callout callout--where"><span class="callout-k">Where</span><p><b>Step 2 of 6,</b> after Deep Cleansing Cream</p></div>
+        <figure class="advice-product">
+          <picture>
+            <source type="image/avif" srcset="assets/img/product-vitc.avif">
+            <img src="assets/img/product-vitc.webp" width="181" height="600" loading="lazy" decoding="async" alt="Goodal Green Tangerine Vita-C Dark Spot Care Serum">
+          </picture>
+          <figcaption>Goodal Green Tangerine Vita-C Dark Spot Care Serum</figcaption>
+        </figure>
+        <div class="callout callout--how"><span class="callout-k">How</span><p><b>A few drops</b> on dry skin</p></div>
+        <div class="callout callout--why"><span class="callout-k">Why</span><p>Vitamin C is for mornings: an antioxidant does the most <b>under sunscreen.</b></p></div>
+      </div>
+    </section>
+
+    <!-- ============ Week after week: the journal and the rebuy list ============ -->
+    <section class="weeks sec" id="weeks" aria-labelledby="weeks-title">
+      <div class="wrap center">
+        <p class="eyebrow" data-reveal>Over time</p>
+        <h2 class="h-section" id="weeks-title" data-reveal>Week after week.</h2>
+      </div>
+      <div class="wrap weeks-grid" data-reveal-group>
+        <figure class="weeks-item">
+          <div class="phone weeks-phone">
+            <div class="phone-screen">
+              <picture>
+                <source type="image/avif" srcset="assets/img/screen-journal-480.avif 480w, assets/img/screen-journal-960.avif 960w" sizes="(max-width: 734px) 149px, (max-width: 1068px) 224px, 280px">
+                <img src="assets/img/screen-journal-960.webp" srcset="assets/img/screen-journal-480.webp 480w, assets/img/screen-journal-960.webp 960w" sizes="(max-width: 734px) 149px, (max-width: 1068px) 224px, 280px" width="1206" height="2622" loading="lazy" decoding="async" alt="Journal: this week’s photo frame with an outline to line your face up, Take photo and Library buttons, and a weekly reminder.">
+              </picture>
+            </div>
+            <i class="island"></i>
+          </div>
+          <figcaption><strong>Before and after.</strong> A photo a week, lined up with the last, so you can compare any two weeks.</figcaption>
+        </figure>
+        <figure class="weeks-item">
+          <div class="phone weeks-phone">
+            <div class="phone-screen">
+              <picture>
+                <source type="image/avif" srcset="assets/img/screen-rebuy-480.avif 480w, assets/img/screen-rebuy-960.avif 960w" sizes="(max-width: 734px) 149px, (max-width: 1068px) 224px, 280px">
+                <img src="assets/img/screen-rebuy-960.webp" srcset="assets/img/screen-rebuy-480.webp 480w, assets/img/screen-rebuy-960.webp 960w" sizes="(max-width: 734px) 149px, (max-width: 1068px) 224px, 280px" width="1206" height="2622" loading="lazy" decoding="async" alt="The end of the shelf: an endota moisture mask under Finished · rebuy, out of the routine until it’s restocked.">
+              </picture>
+            </div>
+            <i class="island"></i>
+          </div>
+          <figcaption><strong>Ran out?</strong> Mark it finished and your routine works around it until you restock.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Weather ============ -->
+    <section class="uv sec" id="uv" aria-labelledby="uv-title">
+      <div class="wrap split split--flip">
+        <div class="split-copy">
+          <p class="eyebrow" data-reveal>Today’s weather</p>
+          <h2 class="h-section" id="uv-title" data-reveal>Sunscreen that<br>checks the forecast.</h2>
+          <p class="lede" data-reveal>Layer looks up <strong>the day’s UV and humidity</strong> where you are. On a high-UV day it tells you <strong>when to reapply</strong>. On a dry day it changes how you moisturize.</p>
+        </div>
+
+        <div class="split-media uv-card" data-reveal>
+          <div class="gauge">
+            <svg class="gauge-svg" viewBox="0 0 400 216" aria-hidden="true">
+              <defs>
+                <linearGradient id="uv-scale" x1="30" y1="0" x2="370" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#30d158"/><stop offset=".3" stop-color="#ffd60a"/><stop offset=".55" stop-color="#ff9f0a"/><stop offset=".8" stop-color="#ff453a"/><stop offset="1" stop-color="#bf5af2"/>
+                </linearGradient>
+              </defs>
+              <path class="gauge-track" d="M30 200a170 170 0 0 1 340 0"/>
+              <path class="gauge-fill" d="M30 200a170 170 0 0 1 340 0" pathLength="100"/>
+              <g class="gauge-dot"><circle cx="30" cy="200" r="15"/></g>
+            </svg>
+            <div class="gauge-read">
+              <span class="gauge-k">UV index</span>
+              <span class="gauge-num" data-count="9" aria-hidden="true">9</span>
+              <span class="gauge-level">Very high</span>
+              <span class="sr-only">UV index 9, very high</span>
+            </div>
+          </div>
+          <ul class="uv-tips" data-reveal-group>
+            <li><svg class="icon icon--sun"><use href="#i-sun"/></svg><p>Very high UV, strongest 10:00–15:00. Reapply SPF every 2 hours outdoors.</p></li>
+            <li class="uv-remind"><svg class="icon"><use href="#i-bell"/></svg><p>Remind me to reapply at 10:00</p></li>
+            <li><svg class="icon icon--drop"><use href="#i-drop"/></svg><p>Dry air (34%): moisturize while skin is still damp, and add a second thin layer if it feels tight.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ iPhone Duo ============ -->
+    <section class="duo-sec sec scene" id="duo" data-scene="view" aria-labelledby="duo-title">
+      <div class="wrap center">
+        <p class="eyebrow" data-reveal>Wider screen</p>
+        <h2 class="h-section" id="duo-title" data-reveal>At home on<br>iPhone Duo.</h2>
+        <p class="lede lede--center" data-reveal>Layer fits the wider cover screen, so your routine and your shelf read just as easily, in light or dark.</p>
+      </div>
+      <div class="duo-stage" data-tl="tilt .15 .55 out">
+        <div class="phone duo duo-a">
+          <div class="phone-screen">
+            <picture>
+              <source type="image/avif" srcset="assets/img/screen-duo-tonight-480.avif 480w, assets/img/screen-duo-tonight-960.avif 960w" sizes="(max-width: 734px) 150px, (max-width: 1068px) 234px, 318px">
+              <img src="assets/img/screen-duo-tonight-960.webp" srcset="assets/img/screen-duo-tonight-480.webp 480w, assets/img/screen-duo-tonight-960.webp 960w" sizes="(max-width: 734px) 150px, (max-width: 1068px) 234px, 318px" width="1398" height="2034" loading="lazy" decoding="async" alt="Tonight’s retinoid night on the iPhone Duo cover screen, in dark mode.">
+            </picture>
+          </div>
+          <i class="punch"></i>
+        </div>
+        <div class="phone duo duo-b">
+          <div class="phone-screen">
+            <picture>
+              <source type="image/avif" srcset="assets/img/screen-duo-shelf-480.avif 480w, assets/img/screen-duo-shelf-960.avif 960w" sizes="(max-width: 734px) 150px, (max-width: 1068px) 234px, 318px">
+              <img src="assets/img/screen-duo-shelf-960.webp" srcset="assets/img/screen-duo-shelf-480.webp 480w, assets/img/screen-duo-shelf-960.webp 960w" sizes="(max-width: 734px) 150px, (max-width: 1068px) 234px, 318px" width="1398" height="2034" loading="lazy" decoding="async" alt="The shelf on the iPhone Duo cover screen, with how well it covers each goal.">
+            </picture>
+          </div>
+          <i class="punch"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Privacy ============ -->
+    <section class="privacy sec" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap center">
+        <div class="privacy-mark" data-reveal aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7.6 10.5h8.8a2.6 2.6 0 0 1 2.6 2.6v4.8a2.6 2.6 0 0 1-2.6 2.6H7.6A2.6 2.6 0 0 1 5 17.9v-4.8a2.6 2.6 0 0 1 2.6-2.6Z" pathLength="100"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" pathLength="100"/></svg>
+        </div>
+        <h2 class="h-section" id="privacy-title" data-reveal>Private by design.</h2>
+        <p class="lede lede--center" data-reveal>Your shelf, your routine and your photos stay on your iPhone. Labels are read on the device, and there’s nothing to sign up for.</p>
+        <ul class="facts" data-reveal-group>
+          <li><span class="fact-icon"><svg><use href="#i-person"/></svg><svg class="fact-halo"><use href="#i-slash"/></svg><svg class="fact-slash"><use href="#i-slash"/></svg></span><b>No account</b></li>
+          <li><span class="fact-icon"><svg><use href="#i-ad"/></svg><svg class="fact-halo"><use href="#i-slash"/></svg><svg class="fact-slash"><use href="#i-slash"/></svg></span><b>No ads</b></li>
+          <li><span class="fact-icon"><svg><use href="#i-eye"/></svg><svg class="fact-halo"><use href="#i-slash"/></svg><svg class="fact-slash"><use href="#i-slash"/></svg></span><b>No tracking</b></li>
+        </ul>
+        <p class="privacy-fine" data-reveal>To find a product, Layer sends its barcode or name to Open Beauty Facts. For the day’s UV, it sends a location rounded to about 10&nbsp;km to Open‑Meteo. <a href="privacy.html">Privacy policy</a></p>
+      </div>
+    </section>
+
+    <!-- ============ Get it ============ -->
+    <section class="cta sec" id="get" aria-labelledby="cta-title">
+      <div class="wrap center">
+        <svg class="app-icon cta-icon" viewBox="0 0 1024 1024" aria-hidden="true" data-reveal><rect width="1024" height="1024" rx="230" class="icon-tile"/><rect class="bar bar-1" x="276" y="319" width="472" height="108" rx="54" fill="#0040DD"/><rect class="bar bar-2" x="340" y="458" width="408" height="108" rx="54" fill="#007AFF"/><rect class="bar bar-3" x="276" y="597" width="322" height="108" rx="54" fill="#64D2FF"/></svg>
+        <h2 class="cta-title" id="cta-title" data-reveal>Your shelf, sorted.</h2>
+        <div class="cta-actions" data-reveal>
+          <a class="btn btn-lg" href="https://apps.apple.com/app/layer-skin-cycle-planner/id6836648534">Get Layer on the App Store</a>
+          <p class="hero-meta">Free, for iPhone and iPhone Duo with iOS 26 or later</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-fine">
+        <p>Layer gives general skincare information based on published research. It isn’t medical advice.</p>
+        <p>The products shown are from the developer’s own shelf. Layer isn’t affiliated with any brand and has no shop or affiliate links.</p>
+        <p>Product data from Open Beauty Facts. Weather from Open-Meteo.</p>
+        <p>Apple, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+      </div>
+      <div class="footer-bar">
+        <p>© 2026 Lun Do</p>
+        <nav aria-label="More about Layer">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
